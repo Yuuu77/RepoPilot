@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "v3lite_import",
+      "kind": "feature",
+      "goal": "完成两个独立的库存导入函数。实现 csv_import.py 的 parse_csv 和 jsonl_import.py 的 parse_jsonl，自由查阅 README 和公开测试。两个函数都应返回按输入顺序排列的 (SKU, 数量) 元组列表，忽略空行，对 SKU 去首尾空白并转换为大写。CSV 使用 sku,quantity 表头和标准引号规则。JSON Lines 每个非空行是含 sku 和 quantity 的对象，quantity 为非布尔整数。数量允许零，拒绝负数和无效记录（ValueError）。空输入返回空列表。\n只修改以下两个独立组的交付文件。csv_import.py 和 jsonl_import.py 都必须交付。",
+      "repository": "worker_bench_v3_light/repos/v3lite_import",
+      "hidden_tests": "worker_bench_v3_light/hidden_tests/test_v3lite_import.py",
+      "allowed_changed_files": [
+        "csv_import.py",
+        "jsonl_import.py"
+      ],
+      "relevant_files": [
+        "csv_import.py",
+        "jsonl_import.py"
+      ],
+      "parallel_scopes": [
+        [
+          "csv_import.py"
+        ],
+        [
+          "jsonl_import.py"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3lite_bugfix",
+      "kind": "fix",
+      "goal": "修复两个独立的边界问题。stock/alerts.py 的 reorder_alerts 应按输入顺序返回库存小于或等于阈值的编号。shipping/cutoff.py 的 qualifies_for_same_day 只接受严格早于截单时刻的订单。两处错误都能用公开测试直接复现。保留函数签名和输入校验。\n只修改以下两个独立组的交付文件。stock/alerts.py 和 shipping/cutoff.py 都必须交付。",
+      "repository": "worker_bench_v3_light/repos/v3lite_bugfix",
+      "hidden_tests": "worker_bench_v3_light/hidden_tests/test_v3lite_bugfix.py",
+      "allowed_changed_files": [
+        "stock/alerts.py",
+        "shipping/cutoff.py"
+      ],
+      "relevant_files": [
+        "stock/alerts.py",
+        "shipping/cutoff.py"
+      ],
+      "parallel_scopes": [
+        [
+          "stock/alerts.py"
+        ],
+        [
+          "shipping/cutoff.py"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3lite_trace",
+      "kind": "investigation",
+      "goal": "从 shipping.py 的 quote_shipping 和 refunds.py 的 quote_refund 开始，各追踪一条调用链，并按 README.md 分别输出 reports/shipping.json 和 reports/refunds.json。每份 JSON 只含 call_path 和 cases。call_path 用 module.function 记录入口及随后调用的函数，按执行顺序排列。cases 填 README.md 中两个输入对应的精确返回值。保留源码和测试。\n只修改以下两个独立组的交付文件。reports/shipping.json 和 reports/refunds.json 都必须交付。",
+      "repository": "worker_bench_v3_light/repos/v3lite_trace",
+      "hidden_tests": "worker_bench_v3_light/hidden_tests/test_v3lite_trace.py",
+      "allowed_changed_files": [
+        "reports/shipping.json",
+        "reports/refunds.json"
+      ],
+      "relevant_files": [
+        "reports/shipping.json",
+        "reports/refunds.json",
+        "shipping.py",
+        "refunds.py"
+      ],
+      "parallel_scopes": [
+        [
+          "reports/shipping.json"
+        ],
+        [
+          "reports/refunds.json"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3lite_tests",
+      "kind": "tests",
+      "goal": "为门店履约的两个函数各写一份可运行的 unittest.TestCase 测试。tests/test_fees.py 用 store/fees.py 的 packing_fee_cents 检查五件商品应按两箱收费，捕捉错误的向下取整。tests/test_pickups.py 用 store/pickups.py 的 pickup_order_ids 检查重复就绪订单只能出现一次，结果保留首次就绪顺序。两个测试模块在原实现上应通过，只改指定测试文件。\n只修改以下两个独立组的交付文件。tests/test_fees.py 和 tests/test_pickups.py 都必须交付。",
+      "repository": "worker_bench_v3_light/repos/v3lite_tests",
+      "hidden_tests": "worker_bench_v3_light/hidden_tests/test_v3lite_tests.py",
+      "allowed_changed_files": [
+        "tests/test_fees.py",
+        "tests/test_pickups.py"
+      ],
+      "relevant_files": [
+        "tests/test_fees.py",
+        "tests/test_pickups.py",
+        "store/fees.py",
+        "store/pickups.py"
+      ],
+      "parallel_scopes": [
+        [
+          "tests/test_fees.py"
+        ],
+        [
+          "tests/test_pickups.py"
+        ]
+      ]
+    }
+  ]
+}

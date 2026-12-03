@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "s01_clamp",
+      "repository": "repos/s01_clamp",
+      "goal": "修复 bounds.clamp，使它在 [lower, upper] 内保持值、区间外截到边界，并保留非法边界的 ValueError。不要修改函数名。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/bounds.py"
+      ],
+      "allowed_changed_files": [
+        "src/bounds.py"
+      ],
+      "hidden_tests": "hidden_tests/test_s01_clamp.py"
+    },
+    {
+      "task_id": "s02_unique",
+      "repository": "repos/s02_unique",
+      "goal": "修复 collections_ext.unique_in_order：去除重复值并保留第一次出现的顺序，空列表也要正确处理。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/collections_ext.py"
+      ],
+      "allowed_changed_files": [
+        "src/collections_ext.py"
+      ],
+      "hidden_tests": "hidden_tests/test_s02_unique.py"
+    },
+    {
+      "task_id": "s03_pagination",
+      "repository": "repos/s03_pagination",
+      "goal": "修复 paging.paginate 的 1-based 分页切片逻辑。保持参数校验，且最后一页不足页长时仍应返回剩余元素。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/paging.py"
+      ],
+      "allowed_changed_files": [
+        "src/paging.py"
+      ],
+      "hidden_tests": "hidden_tests/test_s03_pagination.py"
+    },
+    {
+      "task_id": "s04_numbers",
+      "repository": "repos/s04_numbers",
+      "goal": "修复 parse_numbers.parse_numbers：正确处理含空白、空字段和末尾逗号的整数列表，非法非空整数仍须抛出 ValueError。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/parse_numbers.py"
+      ],
+      "allowed_changed_files": [
+        "src/parse_numbers.py"
+      ],
+      "hidden_tests": "hidden_tests/test_s04_numbers.py"
+    },
+    {
+      "task_id": "m05_auth",
+      "repository": "repos/m05_auth",
+      "goal": "修复 auth.session_active 的会话有效性判断：ttl_minutes 表示分钟，issued_at 和 now_seconds 为秒；到期时刻不可用，revoked=true 时也不可用。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/auth/tokens.py",
+        "src/auth/session.py"
+      ],
+      "allowed_changed_files": [
+        "src/auth/tokens.py",
+        "src/auth/session.py"
+      ],
+      "hidden_tests": "hidden_tests/test_m05_auth.py"
+    },
+    {
+      "task_id": "m06_billing",
+      "repository": "repos/m06_billing",
+      "goal": "修复 billing.pricing 和 billing.invoice 的折扣与运费计算：百分比按 0–100 解释，只折扣商品金额，最终加上非负运费。保留非法折扣和运费的错误处理。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/billing/pricing.py",
+        "src/billing/invoice.py"
+      ],
+      "allowed_changed_files": [
+        "src/billing/pricing.py",
+        "src/billing/invoice.py"
+      ],
+      "hidden_tests": "hidden_tests/test_m06_billing.py"
+    },
+    {
+      "task_id": "m07_stock",
+      "repository": "repos/m07_stock",
+      "goal": "修复 stock.orders.reserve 的库存预留逻辑：数量必须大于 0，可预留恰好等于库存的数量；不足时不得修改库存，成功时应扣减库存。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/stock/orders.py",
+        "src/stock/storage.py"
+      ],
+      "allowed_changed_files": [
+        "src/stock/orders.py",
+        "src/stock/storage.py"
+      ],
+      "hidden_tests": "hidden_tests/test_m07_stock.py"
+    },
+    {
+      "task_id": "m08_users",
+      "repository": "repos/m08_users",
+      "goal": "修复 accounts 的邮件归一化和用户判断：去掉两端空白并忽略大小写后比较；不同邮箱不能误判为同一个用户。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/accounts/normalize.py",
+        "src/accounts/users.py"
+      ],
+      "allowed_changed_files": [
+        "src/accounts/normalize.py",
+        "src/accounts/users.py"
+      ],
+      "hidden_tests": "hidden_tests/test_m08_users.py"
+    }
+  ]
+}

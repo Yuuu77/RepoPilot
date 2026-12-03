@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "dup01",
+      "expected_relation": "duplicate",
+      "old_key": "test-rule-old-duplicate-1",
+      "old_content": "单元测试统一使用 pytest。",
+      "new_key": "test-rule-new-duplicate-1",
+      "new_content": "项目的 Python 单元测试都必须使用 pytest。"
+    },
+    {
+      "case_id": "dup02",
+      "expected_relation": "duplicate",
+      "old_key": "test-rule-old-duplicate-2",
+      "old_content": "测试文件放在 .qa_checks 目录。",
+      "new_key": "test-rule-new-duplicate-2",
+      "new_content": "自动化测试脚本统一保存到 .qa_checks。"
+    },
+    {
+      "case_id": "dup03",
+      "expected_relation": "duplicate",
+      "old_key": "test-rule-old-duplicate-3",
+      "old_content": "接口命名采用 check_api_ 前缀。",
+      "new_key": "test-rule-new-duplicate-3",
+      "new_content": "所有 API 检查函数以 check_api_ 开头。"
+    },
+    {
+      "case_id": "dup04",
+      "expected_relation": "duplicate",
+      "old_key": "test-rule-old-duplicate-4",
+      "old_content": "数据库统一使用 PostgreSQL。",
+      "new_key": "test-rule-new-duplicate-4",
+      "new_content": "Postgres 是本项目唯一业务数据库。"
+    },
+    {
+      "case_id": "dup05",
+      "expected_relation": "duplicate",
+      "old_key": "test-rule-old-duplicate-5",
+      "old_content": "代码检查使用 Ruff。",
+      "new_key": "test-rule-new-duplicate-5",
+      "new_content": "项目选定的代码静态检查工具是 Ruff。"
+    },
+    {
+      "case_id": "upd01",
+      "expected_relation": "update",
+      "old_key": "test-rule-old-update-1",
+      "old_content": "项目测试文件存放在 tests/ 目录。",
+      "new_key": "test-rule-new-update-1",
+      "new_content": "从现在开始，将测试文件目录改为 .qa_checks/。"
+    },
+    {
+      "case_id": "upd02",
+      "expected_relation": "update",
+      "old_key": "test-rule-old-update-2",
+      "old_content": "代码合并覆盖率阈值为 70%。",
+      "new_key": "test-rule-new-update-2",
+      "new_content": "覆盖率门槛由 70% 上调至 87%。"
+    },
+    {
+      "case_id": "upd03",
+      "expected_relation": "update",
+      "old_key": "test-rule-old-update-3",
+      "old_content": "生产接口每分钟限流 50 次。",
+      "new_key": "test-rule-new-update-3",
+      "new_content": "接口访问限流上限从每分钟 50 调整到 73 次。"
+    },
+    {
+      "case_id": "upd04",
+      "expected_relation": "update",
+      "old_key": "test-rule-old-update-4",
+      "old_content": "Token 有效期是 60 分钟。",
+      "new_key": "test-rule-new-update-4",
+      "new_content": "JWT 过期时间修改为 47 分钟。"
+    },
+    {
+      "case_id": "upd05",
+      "expected_relation": "update",
+      "old_key": "test-rule-old-update-5",
+      "old_content": "项目配置文件使用 config.yaml。",
+      "new_key": "test-rule-new-update-5",
+      "new_content": "项目配置文件路径改为 settings.local.toml。"
+    },
+    {
+      "case_id": "con01",
+      "expected_relation": "conflict",
+      "old_key": "test-rule-old-conflict-1",
+      "old_content": "项目单元测试使用 unittest。",
+      "new_key": "test-rule-new-conflict-1",
+      "new_content": "项目单元测试统一使用 pytest。"
+    },
+    {
+      "case_id": "con02",
+      "expected_relation": "conflict",
+      "old_key": "test-rule-old-conflict-2",
+      "old_content": "项目主数据库使用 SQLite。",
+      "new_key": "test-rule-new-conflict-2",
+      "new_content": "项目主数据库统一使用 PostgreSQL。"
+    },
+    {
+      "case_id": "con03",
+      "expected_relation": "conflict",
+      "old_key": "test-rule-old-conflict-3",
+      "old_content": "项目使用 Poetry 管理依赖。",
+      "new_key": "test-rule-new-conflict-3",
+      "new_content": "项目只能使用 uv 作为 Python 依赖管理工具。"
+    },
+    {
+      "case_id": "con04",
+      "expected_relation": "conflict",
+      "old_key": "test-rule-old-conflict-4",
+      "old_content": "测试目录必须是 tests/。",
+      "new_key": "test-rule-new-conflict-4",
+      "new_content": "测试目录只能是 .qa_checks/，禁止使用 tests/。"
+    },
+    {
+      "case_id": "con05",
+      "expected_relation": "conflict",
+      "old_key": "test-rule-old-conflict-5",
+      "old_content": "接口限流默认每分钟最多 30 次。",
+      "new_key": "test-rule-new-conflict-5",
+      "new_content": "当前 API 限流规则是每分钟最多 73 次。"
+    },
+    {
+      "case_id": "rel01",
+      "expected_relation": "related",
+      "old_key": "test-rule-old-related-1",
+      "old_content": "项目测试框架统一使用 pytest。",
+      "new_key": "test-rule-new-related-1",
+      "new_content": "pytest 测试需要使用 fixtures 来复用准备逻辑。"
+    },
+    {
+      "case_id": "rel02",
+      "expected_relation": "related",
+      "old_key": "test-rule-old-related-2",
+      "old_content": "项目用 Ruff 做静态代码检查。",
+      "new_key": "test-rule-new-related-2",
+      "new_content": "项目代码格式化统一使用 Black。"
+    },
+    {
+      "case_id": "rel03",
+      "expected_relation": "related",
+      "old_key": "test-rule-old-related-3",
+      "old_content": "API 请求使用 JWT 做身份认证。",
+      "new_key": "test-rule-new-related-3",
+      "new_content": "JWT 过期校验时间都按 UTC 比对。"
+    },
+    {
+      "case_id": "rel04",
+      "expected_relation": "related",
+      "old_key": "test-rule-old-related-4",
+      "old_content": "项目主数据库使用 PostgreSQL。",
+      "new_key": "test-rule-new-related-4",
+      "new_content": "PostgreSQL 连接池大小设为 12。"
+    },
+    {
+      "case_id": "rel05",
+      "expected_relation": "related",
+      "old_key": "test-rule-old-related-5",
+      "old_content": "日志统一使用 JSON Lines 格式输出。",
+      "new_key": "test-rule-new-related-5",
+      "new_content": "请求日志必须包含 trace_id 字段。"
+    },
+    {
+      "case_id": "unr01",
+      "expected_relation": "unrelated",
+      "old_key": "test-rule-old-unrelated-1",
+      "old_content": "项目测试框架统一使用 pytest。",
+      "new_key": "test-rule-new-unrelated-1",
+      "new_content": "项目测试覆盖率门槛是 87%。"
+    },
+    {
+      "case_id": "unr02",
+      "expected_relation": "unrelated",
+      "old_key": "test-rule-old-unrelated-2",
+      "old_content": "应用用 PostgreSQL 作为业务数据库。",
+      "new_key": "test-rule-new-unrelated-2",
+      "new_content": "项目缓存使用 Redis。"
+    },
+    {
+      "case_id": "unr03",
+      "expected_relation": "unrelated",
+      "old_key": "test-rule-old-unrelated-3",
+      "old_content": "CI 流水线使用 GitHub Actions。",
+      "new_key": "test-rule-new-unrelated-3",
+      "new_content": "CI 任务的审核人员需要两位。"
+    },
+    {
+      "case_id": "unr04",
+      "expected_relation": "unrelated",
+      "old_key": "test-rule-old-unrelated-4",
+      "old_content": "项目发布在每周星期三。",
+      "new_key": "test-rule-new-unrelated-4",
+      "new_content": "项目发布版本号遵循 vYYYY.MM.patch。"
+    },
+    {
+      "case_id": "unr05",
+      "expected_relation": "unrelated",
+      "old_key": "test-rule-old-unrelated-5",
+      "old_content": "API 限流阈值每分钟 73 次。",
+      "new_key": "test-rule-new-unrelated-5",
+      "new_content": "API 路由统一使用 /v7/atlas 前缀。"
+    }
+  ]
+}

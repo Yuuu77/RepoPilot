@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "p01_reports",
+      "kind": "fix",
+      "parallel_scopes": [
+        [
+          "activity/windows.py",
+          "activity/report.py"
+        ],
+        [
+          "sla/clock.py",
+          "sla/report.py"
+        ],
+        [
+          "quota/blocks.py",
+          "quota/report.py"
+        ]
+      ],
+      "goal": "修复运营报表服务中三个互不依赖的报表。活动报表按 [report_start, report_stop) 截断每条活动，用从 report_start 对齐的窗口分摊分钟数，按窗口和服务累加（重复活动分别计入），按窗口再按服务排列。SLA 只计算工单时间内的营业时段，重叠时段只计一次，达到限额即 breach，已关闭工单最多计算到当前时间，结果按工单 ID 排列。配额按账户先累加字节再向上取整成块，超过账户上限才标为超额，未配置上限不限额。保留原有接口、输入校验和数据类型。",
+      "repository": "worker_bench/repos/p01_reports",
+      "hidden_tests": "worker_bench/hidden_tests/test_p01_reports.py",
+      "allowed_changed_files": [
+        "activity/windows.py",
+        "activity/report.py",
+        "sla/clock.py",
+        "sla/report.py",
+        "quota/blocks.py",
+        "quota/report.py"
+      ],
+      "relevant_files": [
+        "activity/windows.py",
+        "activity/report.py",
+        "sla/clock.py",
+        "sla/report.py",
+        "quota/blocks.py",
+        "quota/report.py"
+      ]
+    }
+  ]
+}

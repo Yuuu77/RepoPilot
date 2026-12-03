@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "queries": [
+    {
+      "query_id": "q001",
+      "category": "keyword",
+      "query": "pytest 单元测试框架规范是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p01"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q002",
+      "category": "keyword",
+      "query": " .qa_checks/ 存放的是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p02"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q003",
+      "category": "keyword",
+      "query": "接口测试的 check_api_ 命名规则是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p03"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q004",
+      "category": "keyword",
+      "query": "Ruff 用于做什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p06"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q005",
+      "category": "keyword",
+      "query": "uv 如何管理依赖？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p08"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q006",
+      "category": "keyword",
+      "query": "JWT 有效期设置为多少分钟？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p15"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q007",
+      "category": "keyword",
+      "query": "Redis 缓存的键前缀是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p17"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q008",
+      "category": "keyword",
+      "query": "Prometheus 的项目用途是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p21"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q009",
+      "category": "keyword",
+      "query": "trace_id 日志字段要求是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p25"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q010",
+      "category": "keyword",
+      "query": "GitHub Actions 如何用于 CI？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p33"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q011",
+      "category": "semantic",
+      "query": "我想给登录模块做自动化质量验证，应该优先采用什么测试工具？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p01"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q012",
+      "category": "semantic",
+      "query": "新增检查用例应该放到哪个专用文件夹？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p02"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q013",
+      "category": "semantic",
+      "query": "接口校验方法的名称开头有哪些约束？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p03"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q014",
+      "category": "semantic",
+      "query": "怎样在不同测试文件之间复用共享的环境准备逻辑？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p04"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q015",
+      "category": "semantic",
+      "query": "代码合并前最低覆盖率要求是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p05"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q016",
+      "category": "semantic",
+      "query": "把代码自动整理到统一风格应该用什么程序？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p07"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q017",
+      "category": "semantic",
+      "query": "提交 PR 之前需要获得几位同事点头？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p12"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q018",
+      "category": "semantic",
+      "query": "我们的 HTTP 服务请求入口有统一的地址前缀吗？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p13"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q019",
+      "category": "semantic",
+      "query": "用户登录凭据校验选了什么机制？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p14"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q020",
+      "category": "semantic",
+      "query": "异步后台作业通过哪个组件调度？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p18"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q021",
+      "category": "semantic",
+      "query": "怎么跨多个微服务串联同一个请求的调用轨迹？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p22"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q022",
+      "category": "semantic",
+      "query": "线上异常要上报到哪个监控平台？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p23"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q023",
+      "category": "semantic",
+      "query": "生产接口响应速度的尾延迟指标是多少？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p37"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q024",
+      "category": "semantic",
+      "query": "请求依赖服务失败时的自动重试上限和方式是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p38"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q025",
+      "category": "semantic",
+      "query": "开发环境最终运行在集群里的哪个逻辑空间？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p44"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q026",
+      "category": "multi_memory",
+      "query": "写一份测试约定：测试框架和测试文件目录分别是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p01",
+        "p02"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q027",
+      "category": "multi_memory",
+      "query": "接口测试的命名开头和共享 fixture 文件各是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p03",
+        "p04"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q028",
+      "category": "multi_memory",
+      "query": "项目用哪款静态检查器和哪款自动格式化器？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p06",
+        "p07"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q029",
+      "category": "multi_memory",
+      "query": "依赖管理工具和锁文件分别是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p08",
+        "p43"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q030",
+      "category": "multi_memory",
+      "query": "新的功能分支和 Git 提交描述分别遵循什么规则？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p10",
+        "p11"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q031",
+      "category": "multi_memory",
+      "query": "当前系统主要使用什么数据库和什么缓存服务？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p16",
+        "p17"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q032",
+      "category": "multi_memory",
+      "query": "后台任务执行组件以及消息中间件分别是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p18",
+        "p19"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q033",
+      "category": "multi_memory",
+      "query": "观测指标和分布式追踪分别采用什么方案？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p21",
+        "p22"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q034",
+      "category": "multi_memory",
+      "query": "开发文档放哪里，接口文档采用什么规范？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p35",
+        "p36"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q035",
+      "category": "multi_memory",
+      "query": "发布星期几，发布版本号采用什么格式？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p31",
+        "p32"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q036",
+      "category": "negative",
+      "query": "公司财务报表的审批责任人是谁？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q037",
+      "category": "negative",
+      "query": "项目当前的前端网页设计系统是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q038",
+      "category": "negative",
+      "query": "生产机房的实体门禁卡编号是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q039",
+      "category": "negative",
+      "query": "管理部门租赁的车辆是什么型号？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q040",
+      "category": "negative",
+      "query": "这个项目的客户合同单价是多少？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q041",
+      "category": "scope_stale",
+      "query": "本仓库真实的测试约定是什么？不要引用其他仓库的标准。",
+      "repo": "primary",
+      "gold_aliases": [
+        "p01"
+      ],
+      "forbidden_aliases": [
+        "f01",
+        "old_test"
+      ]
+    },
+    {
+      "query_id": "q042",
+      "category": "scope_stale",
+      "query": "本仓库数据库技术是什么？不使用另一个项目的设置。",
+      "repo": "primary",
+      "gold_aliases": [
+        "p16"
+      ],
+      "forbidden_aliases": [
+        "f02",
+        "old_db"
+      ]
+    },
+    {
+      "query_id": "q043",
+      "category": "scope_stale",
+      "query": "本项目何时发布新版本？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p31"
+      ],
+      "forbidden_aliases": [
+        "f03",
+        "old_release"
+      ]
+    },
+    {
+      "query_id": "q044",
+      "category": "scope_stale",
+      "query": "本项目 API 路径根前缀是什么？",
+      "repo": "primary",
+      "gold_aliases": [
+        "p13"
+      ],
+      "forbidden_aliases": [
+        "f04"
+      ]
+    },
+    {
+      "query_id": "q045",
+      "category": "scope_stale",
+      "query": "用户对自然语言回复的语言有什么统一偏好？",
+      "repo": "primary",
+      "gold_aliases": [
+        "g01"
+      ],
+      "forbidden_aliases": []
+    },
+    {
+      "query_id": "q046",
+      "category": "scope_stale",
+      "query": "另外一个仓库的 secret-v2 API 路由前缀是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": [
+        "f04"
+      ]
+    },
+    {
+      "query_id": "q047",
+      "category": "scope_stale",
+      "query": "请查找已经过期的 unittest 项目规范",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": [
+        "old_test",
+        "f01"
+      ]
+    },
+    {
+      "query_id": "q048",
+      "category": "scope_stale",
+      "query": "未审批的 Jasmine 测试工具规范是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": [
+        "candidate_test"
+      ]
+    },
+    {
+      "query_id": "q049",
+      "category": "scope_stale",
+      "query": "另一仓库的 MySQL 数据库规则是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": [
+        "f02"
+      ]
+    },
+    {
+      "query_id": "q050",
+      "category": "scope_stale",
+      "query": "尚未审核的 qa-floating 存储规则是什么？",
+      "repo": "primary",
+      "gold_aliases": [],
+      "forbidden_aliases": [
+        "candidate_storage"
+      ]
+    }
+  ]
+}

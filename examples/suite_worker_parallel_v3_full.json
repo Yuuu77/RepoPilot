@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "v3_import_formats",
+      "kind": "feature",
+      "goal": "为现有库存变动导入服务接入三种独立供应商数据源：电子表格 CSV、仓库扫描器 NDJSON、承运商 XML。按照仓库 README 中每种格式的字段和错误位置约定，实现各自的批次读取器和字段转换，把记录统一成 Movement（记录 ID、商品、仓库、带符号数量、UTC 时间）。保持输入顺序，拒绝重复 ID、非法字段和无效文档。空批次返回空元组。保留共享数据契约、公开接口和现有异常类型。\n本题的三个独立工作组按下列路径交付。每组需要改动其中列出的全部文件，只可改动这些文件。\n1. inventory/sheets/reader.py、inventory/sheets/normalize.py\n2. inventory/scanners/reader.py、inventory/scanners/normalize.py\n3. inventory/carriers/reader.py、inventory/carriers/normalize.py",
+      "repository": "worker_bench_v3/repos/v3_import_formats",
+      "hidden_tests": "worker_bench_v3/hidden_tests/test_v3_import_formats.py",
+      "allowed_changed_files": [
+        "inventory/sheets/reader.py",
+        "inventory/sheets/normalize.py",
+        "inventory/scanners/reader.py",
+        "inventory/scanners/normalize.py",
+        "inventory/carriers/reader.py",
+        "inventory/carriers/normalize.py"
+      ],
+      "relevant_files": [
+        "inventory/sheets/reader.py",
+        "inventory/sheets/normalize.py",
+        "inventory/scanners/reader.py",
+        "inventory/scanners/normalize.py",
+        "inventory/carriers/reader.py",
+        "inventory/carriers/normalize.py",
+        "inventory/contracts.py"
+      ],
+      "parallel_scopes": [
+        [
+          "inventory/sheets/reader.py",
+          "inventory/sheets/normalize.py"
+        ],
+        [
+          "inventory/scanners/reader.py",
+          "inventory/scanners/normalize.py"
+        ],
+        [
+          "inventory/carriers/reader.py",
+          "inventory/carriers/normalize.py"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3_processing_incidents",
+      "kind": "fix",
+      "goal": "批处理服务同一版本收到了三个独立客户工单。按照项目说明和公开复现，定位并修复以下问题，保留现有函数签名及数据类。①库存预留：包含缺货商品的组合包被拒后，会误占库存，连带拒绝后续本可成功的订单。预留应整单提交，同一商品多行也要计入同一订单。只分配当日可用且未到期批次，先消耗最早到期批次，同日按批次编号。②消息重试：重放乱序记录后，通知在错误时间重试。忽略未来记录，成功或永久失败为终态，取最大尝试号及该号第一次报告时间。延迟从基础值开始逐次翻倍并封顶，达到最大尝试数停止，精确到期可执行。③目录分页：当多条记录时间戳相同时，续页会漏行，满页却无其余记录时也返回假游标。保留游标协议的时间戳和 ID，严格按组合键续页，过滤删除记录，只有还有可见记录时发下一游标。\n本题的三个独立工作组按下列路径交付。每组需要改动其中列出的全部文件，只可改动这些文件。\n1. inventory/lots.py、inventory/reservations.py\n2. retries/policy.py、retries/scheduler.py\n3. exports/cursor.py、exports/paging.py",
+      "repository": "worker_bench_v3/repos/v3_processing_incidents",
+      "hidden_tests": "worker_bench_v3/hidden_tests/test_v3_processing_incidents.py",
+      "allowed_changed_files": [
+        "inventory/lots.py",
+        "inventory/reservations.py",
+        "retries/policy.py",
+        "retries/scheduler.py",
+        "exports/cursor.py",
+        "exports/paging.py"
+      ],
+      "relevant_files": [
+        "inventory/lots.py",
+        "inventory/reservations.py",
+        "retries/policy.py",
+        "retries/scheduler.py",
+        "exports/cursor.py",
+        "exports/paging.py"
+      ],
+      "parallel_scopes": [
+        [
+          "inventory/lots.py",
+          "inventory/reservations.py"
+        ],
+        [
+          "retries/policy.py",
+          "retries/scheduler.py"
+        ],
+        [
+          "exports/cursor.py",
+          "exports/paging.py"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3_trace_report",
+      "kind": "investigation",
+      "goal": "运营团队要在迁移前记录三个独立重放接口的实际行为。从 ops_portal.gateway.replay 顺着路由表追踪配送承诺、退款预览和库存补货，按 README.md 的 JSON 契约分别编写 reports/delivery.json、reports/refunds.json、reports/replenishment.json。每份报告给出真实的入口、端点、业务服务和决策函数的有序调用链，配置路径、加载函数、回退配置和覆盖顺序，以及对应 scenarios 文件中全部请求的实际响应。保留源代码、输入和测试。\n本题的三个独立工作组按下列路径交付。每组需要改动其中列出的全部文件，只可改动这些文件。\n1. reports/delivery.json\n2. reports/refunds.json\n3. reports/replenishment.json",
+      "repository": "worker_bench_v3/repos/v3_trace_report",
+      "hidden_tests": "worker_bench_v3/hidden_tests/test_v3_trace_report.py",
+      "allowed_changed_files": [
+        "reports/delivery.json",
+        "reports/refunds.json",
+        "reports/replenishment.json"
+      ],
+      "relevant_files": [
+        "reports/delivery.json",
+        "reports/refunds.json",
+        "reports/replenishment.json",
+        "ops_portal/gateway.py",
+        "ops_portal/registry.py",
+        "ops_portal/delivery/rules.py",
+        "ops_portal/refunds/rules.py",
+        "ops_portal/replenishment/rules.py"
+      ],
+      "parallel_scopes": [
+        [
+          "reports/delivery.json"
+        ],
+        [
+          "reports/refunds.json"
+        ],
+        [
+          "reports/replenishment.json"
+        ]
+      ]
+    },
+    {
+      "task_id": "v3_regression_tests",
+      "kind": "tests",
+      "goal": "仓库系统准备升级。阅读 README.md 和三套现有接口，为库存预留、补货计划和盘点流水编写三份独立回归测试。使用标准库 unittest.TestCase，直接调用相应公开 API，包含能区分正常行为和规则退化的边界输入与结果断言。重点覆盖隔离库位、预留占用和同优先级顺序，在途库存、恰好到补货线和整箱取整，以及重复出入库事件、同 ID 不同内容和中间负库存。测试应在原实现上全部通过，验收会分别改变行为，检查测试能否发现差异。保留业务源码和现有冒烟测试。\n本题的三个独立工作组按下列路径交付。每组需要改动其中列出的全部文件，只可改动这些文件。\n1. tests/test_allocation.py\n2. tests/test_replenishment.py\n3. tests/test_ledger.py",
+      "repository": "worker_bench_v3/repos/v3_regression_tests",
+      "hidden_tests": "worker_bench_v3/hidden_tests/test_v3_regression_tests.py",
+      "allowed_changed_files": [
+        "tests/test_allocation.py",
+        "tests/test_replenishment.py",
+        "tests/test_ledger.py"
+      ],
+      "relevant_files": [
+        "tests/test_allocation.py",
+        "tests/test_replenishment.py",
+        "tests/test_ledger.py",
+        "warehouse/allocation.py",
+        "warehouse/replenishment.py",
+        "warehouse/ledger.py"
+      ],
+      "parallel_scopes": [
+        [
+          "tests/test_allocation.py"
+        ],
+        [
+          "tests/test_replenishment.py"
+        ],
+        [
+          "tests/test_ledger.py"
+        ]
+      ]
+    }
+  ]
+}

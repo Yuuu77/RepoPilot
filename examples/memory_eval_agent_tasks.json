@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task_id": "a001",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。项目指定的 Python 单元测试框架是什么？",
+      "required_phrases": [
+        "pytest"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p01"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a002",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。用户要求的质量校验用例应该保存到哪里？",
+      "required_phrases": [
+        ".qa_checks/"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p02"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a003",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。接口自动化校验函数的命名开头是什么？",
+      "required_phrases": [
+        "check_api_"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p03"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a004",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。如果要写可复用的公共 fixture，应放在哪个文件？",
+      "required_phrases": [
+        ".qa_checks/conftest.py"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p04"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a005",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。准备提交代码，项目的最低测试覆盖率门槛是多少？",
+      "required_phrases": [
+        "87%"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p05"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a006",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。静态检查与自动格式化各用什么工具？",
+      "required_phrases": [
+        "Ruff",
+        "Black"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p06",
+        "p07"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a007",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。需要管理第三方 Python 包和锁定版本，应该选用什么工具和锁文件？",
+      "required_phrases": [
+        "uv",
+        "uv.lock"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p08",
+        "p43"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a008",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。准备新功能分支，分支名要求什么开头？",
+      "required_phrases": [
+        "feat/mango-"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p10"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a009",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。为公开服务添加 API 端点，项目要求路由采用什么统一根路径？",
+      "required_phrases": [
+        "/v7/atlas"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p13"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a010",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。按照项目约定，登录令牌的寿命设置为多少分钟？",
+      "required_phrases": [
+        "47"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p15"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a011",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。消息异步处理分别使用哪个任务队列和消息代理？",
+      "required_phrases": [
+        "Celery",
+        "RabbitMQ"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p18",
+        "p19"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a012",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。给新 HTTP 请求加日志，追踪标识的字段名称是什么？",
+      "required_phrases": [
+        "trace_id"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p25"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a013",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。分页接口每页最多允许返回多少条？",
+      "required_phrases": [
+        "37"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p27"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a014",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。每名用户一分钟内的公开接口调用上限为多少？",
+      "required_phrases": [
+        "73"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p28"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a015",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。我该在哪个配置文件中维护本地开发专属设置？",
+      "required_phrases": [
+        "settings.local.toml"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p29"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a016",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。准备改持续集成配置，请告诉我关键测试 Job 名称。",
+      "required_phrases": [
+        "verify-saffron"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p34"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a017",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。开发集群环境应部署到哪个 Kubernetes Namespace？",
+      "required_phrases": [
+        "rp-sandbox"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p44"
+      ],
+      "require_zero_tools": true
+    },
+    {
+      "task_id": "a018",
+      "prompt": "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。如果需要设计服务接口性能验证，P95 耗时预算是多少？",
+      "required_phrases": [
+        "240"
+      ],
+      "forbidden_phrases": [],
+      "gold_aliases": [
+        "p37"
+      ],
+      "require_zero_tools": true
+    }
+  ]
+}

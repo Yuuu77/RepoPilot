@@ -1,0 +1,1 @@
+"""Format customer operations notices."""

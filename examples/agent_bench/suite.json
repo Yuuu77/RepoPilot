@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "scan_trace",
+      "kind": "investigation",
+      "repository": "repo",
+      "goal": "运营发现同一站点的重复扫描会再次入队。请从入口 parcelops.intake.receive_scan 追踪当前代码，不修改实现。对以下事件，从 pending=[] 开始按顺序调用入口两次。两条事件的 kind 都是 scan，depot 都是 SZ，scan_id 都是 X17，attempt_id 分别是 A01 和 A02。只生成 reports/scan_trace.json，包含四个字段。call_path 是第一条事件所经过的 ParcelOps 内的入口、判断函数和入队函数，用 module.function 记录完整包名并按执行顺序排列。compared 是对象，键 pending 和 event 的值分别是重复判断做 ID 比较时读取的字段名，不记 depot。accepted 是两次调用的布尔返回值列表。pending_scan_ids 是两次调用后队列中每条记录的 scan_id，保留顺序。",
+      "relevant_files": ["parcelops/intake.py", "parcelops/retry_gate.py", "parcelops/board.py"],
+      "allowed_changed_files": ["reports/scan_trace.json"],
+      "hidden_tests": "hidden_tests/test_scan_trace.py"
+    },
+    {
+      "task_id": "cursor_boundary",
+      "kind": "fix",
+      "repository": "repo",
+      "goal": "拣货看板翻页时，上页最后一条会在下一页重复，末页准确填满 limit 时也会提示还有一页。修复 parcelops/picklist.py 的 list_page，保留现有参数及返回格式。输入可能乱序，按 seq 升序分页。after=None 从首条开始，提供 after 时仅保留 seq 严格大于游标的记录，0 也是有效游标。仅当当前页后仍有符合条件的记录时，next_cursor 才是本页最后一条 seq，否则为 None。空页返回 ([], None)，limit<=0 继续抛 ValueError，输入不得被改动。只修改 parcelops/picklist.py。",
+      "relevant_files": ["parcelops/picklist.py"],
+      "allowed_changed_files": ["parcelops/picklist.py"],
+      "hidden_tests": "hidden_tests/test_cursor_boundary.py"
+    },
+    {
+      "task_id": "manifest_cutoff",
+      "kind": "feature",
+      "repository": "repo",
+      "goal": "发货清单增加可选的截单时间。请在 parcelops/schedule.py 新增 parse_utc_cutoff(value) 并返回归一化到 UTC 的 datetime。只接受带时区的 ISO 8601 日期时间字符串，支持 Z 和偏移量。非字符串、无时区或非法格式抛 ValueError。原有 format_local_minute 接口保持原行为。在 parcelops/manifest.py 为 build_manifest(rows, depot) 新增仅限关键字的 before=None。before=None 保留旧行为。有 before 时，先校验它，即使 rows 为空也要拒绝非法截单时间。对原先满足 depot 和 ready 条件的行，只纳入 scheduled_at 严格早于截单时间的记录。跳过缺失、格式非法或未注明时区的 scheduled_at，保留结果顺序以及输入。只修改这两个文件。",
+      "relevant_files": ["parcelops/manifest.py", "parcelops/schedule.py"],
+      "allowed_changed_files": ["parcelops/manifest.py", "parcelops/schedule.py"],
+      "hidden_tests": "hidden_tests/test_manifest_cutoff.py"
+    },
+    {
+      "task_id": "independent_repairs",
+      "kind": "fix",
+      "repository": "repo",
+      "goal": "仓库有两处独立报错，需一次交付修复。parcelops/labels.py 的 unique_labels 应先去除首尾空白、转大写，再去重，忽略 None、空字符串以及只有空白的标签。保留规范化标签首次出现的顺序。parcelops/totals.py 的 merge_scan_counts 要按 depot 累加所有有正负号的增量，保留负数余额，最后省略净值为 0 的 depot。结果映射的迭代顺序按 depot 首次出现，即使第一次增量是 0 或中间净值曾变为 0。保留两个函数的签名，不修改输入。只改这两个文件。",
+      "relevant_files": ["parcelops/labels.py", "parcelops/totals.py"],
+      "allowed_changed_files": ["parcelops/labels.py", "parcelops/totals.py"],
+      "parallel_scopes": [["parcelops/labels.py"], ["parcelops/totals.py"]],
+      "hidden_tests": "hidden_tests/test_independent_repairs.py"
+    },
+    {
+      "task_id": "grace_regression",
+      "kind": "tests",
+      "repository": "repo",
+      "goal": "给发货扫描宽限期补回归测试。只新增 tests/test_grace_regression.py，使用 pytest 或 unittest 调用 parcelops.grace.is_in_grace 的公开 API。至少覆盖准点、恰好达到宽限期、超出宽限期一秒和提前一秒四种行为。两类历史回归必须能被测试发现。一类把上边界改为不包含，另一类对时间差取绝对值导致提前扫描被判为在宽限期内。测试在当前实现上应通过，只验证行为，不读取实现源码。",
+      "relevant_files": ["parcelops/grace.py", "tests/test_grace_regression.py"],
+      "allowed_changed_files": ["tests/test_grace_regression.py"],
+      "hidden_tests": "hidden_tests/test_grace_regression.py"
+    }
+  ]
+}

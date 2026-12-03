@@ -1,0 +1,47 @@
+{
+    "schema_version":  1,
+    "tasks":  [
+                  {
+                      "task_id":  "a001",
+                      "prompt":  "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。项目指定的 Python 单元测试框架是什么？",
+                      "required_phrases":  [
+                                               "pytest"
+                                           ],
+                      "forbidden_phrases":  [
+
+                                            ],
+                      "gold_aliases":  [
+                                           "p01"
+                                       ],
+                      "require_zero_tools":  true
+                  },
+                  {
+                      "task_id":  "a002",
+                      "prompt":  "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。用户要求的质量校验用例应该保存到哪里？",
+                      "required_phrases":  [
+                                               ".qa_checks/"
+                                           ],
+                      "forbidden_phrases":  [
+
+                                            ],
+                      "gold_aliases":  [
+                                           "p02"
+                                       ],
+                      "require_zero_tools":  true
+                  },
+                  {
+                      "task_id":  "a003",
+                      "prompt":  "只根据已经保存的项目长期记忆回答，不要读取仓库文件，不要调用工具，也不要修改文件。接口自动化校验函数的命名开头是什么？",
+                      "required_phrases":  [
+                                               "check_api_"
+                                           ],
+                      "forbidden_phrases":  [
+
+                                            ],
+                      "gold_aliases":  [
+                                           "p03"
+                                       ],
+                      "require_zero_tools":  true
+                  }
+              ]
+}

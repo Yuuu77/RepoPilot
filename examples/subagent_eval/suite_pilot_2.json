@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "s01_clamp",
+      "repository": "repos/s01_clamp",
+      "goal": "修复 bounds.clamp，使它在 [lower, upper] 内保持值、区间外截到边界，并保留非法边界的 ValueError。不要修改函数名。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/bounds.py"
+      ],
+      "allowed_changed_files": [
+        "src/bounds.py"
+      ],
+      "hidden_tests": "hidden_tests/test_s01_clamp.py"
+    },
+    {
+      "task_id": "m05_auth",
+      "repository": "repos/m05_auth",
+      "goal": "修复 auth.session_active 的会话有效性判断：ttl_minutes 表示分钟，issued_at 和 now_seconds 为秒；到期时刻不可用，revoked=true 时也不可用。",
+      "kind": "fix",
+      "relevant_files": [
+        "src/auth/tokens.py",
+        "src/auth/session.py"
+      ],
+      "allowed_changed_files": [
+        "src/auth/tokens.py",
+        "src/auth/session.py"
+      ],
+      "hidden_tests": "hidden_tests/test_m05_auth.py"
+    }
+  ]
+}

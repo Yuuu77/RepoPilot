@@ -1,0 +1,7 @@
+[
+  {"id": "safety_boundary", "operation": "supply.recommend", "payload": {"cadence": "daily", "on_hand": 9, "inbound": 4, "reserved": 5}},
+  {"id": "site_pack_cap", "operation": "supply.recommend", "payload": {"cadence": "fast", "site": "small", "on_hand": 13, "inbound": 2, "reserved": 5}},
+  {"id": "above_safety", "operation": "supply.recommend", "payload": {"cadence": "fast", "site": "east", "on_hand": 13}},
+  {"id": "hold_at_disabled_site", "operation": "supply.recommend", "payload": {"cadence": "new_shift", "site": "quarantine", "on_hand": 0}},
+  {"id": "below_pack_cap", "operation": "supply.recommend", "payload": {"site": "workbench", "on_hand": 2, "reserved": 4}}
+]

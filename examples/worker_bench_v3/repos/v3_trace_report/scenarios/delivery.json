@@ -1,0 +1,7 @@
+[
+  {"id": "weight_boundary", "operation": "carrier.promise", "payload": {"channel": "retail", "territory": "city", "grams": 2500, "hour": 13, "expedited": true}},
+  {"id": "cutoff_boundary", "operation": "carrier.promise", "payload": {"channel": "retail", "territory": "city", "grams": 2501, "hour": 14, "expedited": true}},
+  {"id": "territory_override", "operation": "carrier.promise", "payload": {"channel": "marketplace", "territory": "north", "remote": true, "grams": 1200, "hour": 12, "expedited": true}},
+  {"id": "unknown_channel", "operation": "carrier.promise", "payload": {"channel": "new_store", "territory": "islands", "grams": 700, "hour": 11}},
+  {"id": "marketplace_express", "operation": "carrier.promise", "payload": {"channel": "marketplace", "territory": "city", "grams": 1750, "hour": 15, "expedited": true}}
+]

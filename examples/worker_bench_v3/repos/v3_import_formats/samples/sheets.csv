@@ -1,0 +1,2 @@
+event_id,sku,warehouse,operation,units,occurred_utc
+"dock,42", go-543 , east-2 ,received,12,2026-06-12 08:30:00

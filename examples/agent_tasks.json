@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "task_id": "division-sign",
+      "repository": "buggy_calculator",
+      "goal": "Find and fix divide() returning the wrong sign for one negative operand. Keep the existing tests unchanged.",
+      "relevant_files": ["calculator.py"],
+      "kind": "fix"
+    }
+  ]
+}

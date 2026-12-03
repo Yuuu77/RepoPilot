@@ -1,0 +1,7 @@
+[
+  {"id": "window_boundary", "operation": "returns.preview", "payload": {"sale_kind": "online", "age_days": 30, "price_cents": 2600, "receipt": true}},
+  {"id": "deny_precedence", "operation": "returns.preview", "payload": {"sale_kind": "online", "age_days": 31, "price_cents": 2600, "final_sale": true}},
+  {"id": "member_override", "operation": "returns.preview", "payload": {"sale_kind": "online", "segment": "member", "age_days": 45, "opened": true, "price_cents": 2000}},
+  {"id": "fallback_policy", "operation": "returns.preview", "payload": {"sale_kind": "kiosk", "age_days": 15, "price_cents": 1200, "receipt": true}},
+  {"id": "fee_floor", "operation": "returns.preview", "payload": {"sale_kind": "online", "age_days": 1, "opened": true, "price_cents": 320, "receipt": true}}
+]

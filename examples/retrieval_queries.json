@@ -1,0 +1,4 @@
+[
+  {"query": "divide", "relevant_files": ["calculator.py"]},
+  {"query": "negative denominator", "relevant_files": ["test_calculator.py"]}
+]

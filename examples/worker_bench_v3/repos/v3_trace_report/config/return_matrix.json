@@ -1,0 +1,12 @@
+{
+  "fallback": "store",
+  "sale_kinds": {
+    "store": {"days": 14, "opened_fee_cents": 0},
+    "online": {"days": 30, "opened_fee_cents": 500},
+    "marketplace": {"days": 21, "opened_fee_cents": 150}
+  },
+  "customer_segments": {
+    "member": {"days": 45, "opened_fee_cents": 0},
+    "partner": {"days": 21}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "default_channel": "retail",
+  "channels": {
+    "retail": {"cutoff_hour": 14, "ground_days": 2, "remote_days": 5, "express_days": 1, "express_max_grams": 2500},
+    "marketplace": {"cutoff_hour": 16, "ground_days": 3, "remote_days": 7, "express_days": 2, "express_max_grams": 1800}
+  },
+  "territories": {
+    "north": {"cutoff_hour": 12, "remote_days": 6},
+    "islands": {"remote_days": 9, "ground_days": 4}
+  }
+}

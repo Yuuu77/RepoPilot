@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task_id": "p01_reports",
+      "kind": "fix",
+      "parallel_scopes": [
+        [
+          "activity/windows.py",
+          "activity/report.py"
+        ],
+        [
+          "sla/clock.py",
+          "sla/report.py"
+        ],
+        [
+          "quota/blocks.py",
+          "quota/report.py"
+        ]
+      ],
+      "goal": "修复运营报表服务中三个互不依赖的报表。活动报表按 [report_start, report_stop) 截断每条活动，用从 report_start 对齐的窗口分摊分钟数，按窗口和服务累加（重复活动分别计入），按窗口再按服务排列。SLA 只计算工单时间内的营业时段，重叠时段只计一次，达到限额即 breach，已关闭工单最多计算到当前时间，结果按工单 ID 排列。配额按账户先累加字节再向上取整成块，超过账户上限才标为超额，未配置上限不限额。保留原有接口、输入校验和数据类型。",
+      "repository": "worker_bench/repos/p01_reports",
+      "hidden_tests": "worker_bench/hidden_tests/test_p01_reports.py",
+      "allowed_changed_files": [
+        "activity/windows.py",
+        "activity/report.py",
+        "sla/clock.py",
+        "sla/report.py",
+        "quota/blocks.py",
+        "quota/report.py"
+      ],
+      "relevant_files": [
+        "activity/windows.py",
+        "activity/report.py",
+        "sla/clock.py",
+        "sla/report.py",
+        "quota/blocks.py",
+        "quota/report.py"
+      ]
+    },
+    {
+      "task_id": "p02_feeds",
+      "kind": "fix",
+      "parallel_scopes": [
+        [
+          "products/normalize.py",
+          "products/merge.py"
+        ],
+        [
+          "sensors/units.py",
+          "sensors/aggregate.py"
+        ],
+        [
+          "subscribers/parse.py",
+          "subscribers/reconcile.py"
+        ]
+      ],
+      "goal": "修复三个相互独立的数据导入源。商品金额精确转换为整数分，拒绝负数、非有限值和不能精确表示为整数分的金额，SKU 去空白并转大写。按 SKU 采用最大 revision，同版本保留第一条，输出按键首次出现顺序。传感器导入仅接纳 quality 为 ok 的记录（忽略大小写和首尾空白），把摄氏和华氏都换算为摄氏，拒绝非有限值和未知单位，按去空白后的传感器 ID 计算样本数和均值并排序。订阅导入邮箱仅域名无视大小写，本地部分保留大小写，版本较新者胜出，同版本退订优先，输出保持键首次出现顺序。保留公开函数签名和现有校验。",
+      "repository": "worker_bench/repos/p02_feeds",
+      "hidden_tests": "worker_bench/hidden_tests/test_p02_feeds.py",
+      "allowed_changed_files": [
+        "products/normalize.py",
+        "products/merge.py",
+        "sensors/units.py",
+        "sensors/aggregate.py",
+        "subscribers/parse.py",
+        "subscribers/reconcile.py"
+      ],
+      "relevant_files": [
+        "products/normalize.py",
+        "products/merge.py",
+        "sensors/units.py",
+        "sensors/aggregate.py",
+        "subscribers/parse.py",
+        "subscribers/reconcile.py"
+      ]
+    },
+    {
+      "task_id": "p03_fulfillment",
+      "kind": "fix",
+      "parallel_scopes": [
+        [
+          "dispatch/limits.py",
+          "dispatch/plans.py"
+        ],
+        [
+          "refunds/amounts.py",
+          "refunds/ledger.py"
+        ]
+      ],
+      "goal": "修复履约系统的发货分批和退货退款，两部分相互独立。发货先按目的地首次出现顺序分组，组内保持原包裹顺序。每件包裹只检查该组最近创建的批次，加入后超过件数或重量上限就新开一批。恰好达到上限可接受，单件超重或非法参数抛 ValueError。退款按整笔购买的分数均摊给所有件，余数分配给最前面的件。退货要从该 SKU 已退款件数后开始计费，同一批后续请求累加已经处理的件数，未知 SKU 或累计超量时抛 ValueError。保留公开接口和输入数据。",
+      "repository": "worker_bench/repos/p03_fulfillment",
+      "hidden_tests": "worker_bench/hidden_tests/test_p03_fulfillment.py",
+      "allowed_changed_files": [
+        "dispatch/limits.py",
+        "dispatch/plans.py",
+        "refunds/amounts.py",
+        "refunds/ledger.py"
+      ],
+      "relevant_files": [
+        "dispatch/limits.py",
+        "dispatch/plans.py",
+        "refunds/amounts.py",
+        "refunds/ledger.py"
+      ]
+    },
+    {
+      "task_id": "p04_documentation",
+      "kind": "fix",
+      "parallel_scopes": [
+        [
+          "headings/parser.py",
+          "headings/toc.py"
+        ],
+        [
+          "links/paths.py",
+          "links/check.py"
+        ]
+      ],
+      "goal": "修复文档工具的目录生成和站点内链接检查，两部分相互独立。目录只使用普通 ATX 标题，跳过围栏代码块，结束围栏须和开始符号相同、长度至少一样且后面无文本。输出按标题顺序，先过滤 max_level 再生成不重复的 slug，碰撞时尝试 -2、-3 等最小可用后缀。链接检查只处理站点内链接，相对路径以源页面目录为基准，规范化路径、目录补 index.html、解码路径和锚点并忽略查询串。区分页面缺失与锚点缺失，按输入顺序对同一源页面的规范化目标和锚点去重。保留公开接口和外链忽略规则。",
+      "repository": "worker_bench/repos/p04_documentation",
+      "hidden_tests": "worker_bench/hidden_tests/test_p04_documentation.py",
+      "allowed_changed_files": [
+        "headings/parser.py",
+        "headings/toc.py",
+        "links/paths.py",
+        "links/check.py"
+      ],
+      "relevant_files": [
+        "headings/parser.py",
+        "headings/toc.py",
+        "links/paths.py",
+        "links/check.py"
+      ]
+    }
+  ]
+}

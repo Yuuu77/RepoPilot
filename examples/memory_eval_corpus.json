@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "memories": [
+    {
+      "alias": "old_test",
+      "scope": "project",
+      "repo": "primary",
+      "key": "testing-framework",
+      "content": "项目单元测试统一使用 unittest。",
+      "status": "superseded",
+      "kind": "project"
+    },
+    {
+      "alias": "old_db",
+      "scope": "project",
+      "repo": "primary",
+      "key": "database",
+      "content": "项目数据库使用 SQLite。",
+      "status": "superseded",
+      "kind": "project"
+    },
+    {
+      "alias": "old_release",
+      "scope": "project",
+      "repo": "primary",
+      "key": "release-day",
+      "content": "项目每周星期一发布。",
+      "status": "superseded",
+      "kind": "project"
+    },
+    {
+      "alias": "p01",
+      "scope": "project",
+      "repo": "primary",
+      "key": "testing-framework",
+      "content": "本项目的 Python 单元测试统一使用 pytest，不再使用 unittest。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p02",
+      "scope": "project",
+      "repo": "primary",
+      "key": "test-directory",
+      "content": "全部自动化测试文件必须放在 .qa_checks/ 目录，不使用默认 tests 目录。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p03",
+      "scope": "project",
+      "repo": "primary",
+      "key": "test-prefix",
+      "content": "接口测试函数必须以 check_api_ 为前缀，禁止使用 test_api_ 前缀。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p04",
+      "scope": "project",
+      "repo": "primary",
+      "key": "test-fixtures",
+      "content": "公共 fixtures 必须定义在 .qa_checks/conftest.py。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p05",
+      "scope": "project",
+      "repo": "primary",
+      "key": "coverage-goal",
+      "content": "合并请求的代码覆盖率门槛为 87%。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p06",
+      "scope": "project",
+      "repo": "primary",
+      "key": "lint-tool",
+      "content": "项目使用 Ruff 进行 Python 代码静态检查。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p07",
+      "scope": "project",
+      "repo": "primary",
+      "key": "formatter",
+      "content": "代码自动格式化工具指定为 Black。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p08",
+      "scope": "project",
+      "repo": "primary",
+      "key": "package-manager",
+      "content": "依赖包只能通过 uv 管理，禁止使用 Poetry。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p09",
+      "scope": "project",
+      "repo": "primary",
+      "key": "python-version",
+      "content": "项目运行环境使用 Python 3.12。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p10",
+      "scope": "project",
+      "repo": "primary",
+      "key": "branch-prefix",
+      "content": "功能分支统一以 feat/mango- 前缀命名。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p11",
+      "scope": "project",
+      "repo": "primary",
+      "key": "commit-style",
+      "content": "提交信息使用 Conventional Commits 格式。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p12",
+      "scope": "project",
+      "repo": "primary",
+      "key": "code-review",
+      "content": "至少两名评审批准后才能合并主分支。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p13",
+      "scope": "project",
+      "repo": "primary",
+      "key": "api-route-prefix",
+      "content": "所有 API 路由的统一前缀是 /v7/atlas。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p14",
+      "scope": "project",
+      "repo": "primary",
+      "key": "authentication",
+      "content": "服务端用户身份验证采用 JWT Bearer Token。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p15",
+      "scope": "project",
+      "repo": "primary",
+      "key": "token-expiry",
+      "content": "JWT 的有效期设为 47 分钟。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p16",
+      "scope": "project",
+      "repo": "primary",
+      "key": "database",
+      "content": "本项目的主要业务数据库使用 PostgreSQL。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p17",
+      "scope": "project",
+      "repo": "primary",
+      "key": "cache",
+      "content": "缓存层使用 Redis，默认键前缀是 rp:。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p18",
+      "scope": "project",
+      "repo": "primary",
+      "key": "task-queue",
+      "content": "后台任务队列使用 Celery。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p19",
+      "scope": "project",
+      "repo": "primary",
+      "key": "message-broker",
+      "content": "Celery 消息代理使用 RabbitMQ。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p20",
+      "scope": "project",
+      "repo": "primary",
+      "key": "object-storage",
+      "content": "上传附件统一保存在名为 rp-staging-objects 的测试存储桶。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p21",
+      "scope": "project",
+      "repo": "primary",
+      "key": "observability",
+      "content": "服务指标采集使用 Prometheus。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p22",
+      "scope": "project",
+      "repo": "primary",
+      "key": "tracing",
+      "content": "分布式追踪使用 OpenTelemetry。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p23",
+      "scope": "project",
+      "repo": "primary",
+      "key": "error-tracking",
+      "content": "运行时异常上报到 Sentry。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p24",
+      "scope": "project",
+      "repo": "primary",
+      "key": "log-format",
+      "content": "应用日志全部输出 JSON Lines 格式。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p25",
+      "scope": "project",
+      "repo": "primary",
+      "key": "log-field",
+      "content": "每条请求日志必须包含 trace_id 字段。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p26",
+      "scope": "project",
+      "repo": "primary",
+      "key": "timezone",
+      "content": "所有数据库时间字段统一使用 UTC。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p27",
+      "scope": "project",
+      "repo": "primary",
+      "key": "api-pagination",
+      "content": "列表接口默认每页最多 37 条记录。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p28",
+      "scope": "project",
+      "repo": "primary",
+      "key": "rate-limit",
+      "content": "公开 API 的每用户限流阈值为每分钟 73 次。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p29",
+      "scope": "project",
+      "repo": "primary",
+      "key": "config-file",
+      "content": "本地配置文件统一使用 settings.local.toml。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p30",
+      "scope": "project",
+      "repo": "primary",
+      "key": "feature-flags",
+      "content": "实验性功能通过 feature_flag.yml 控制。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p31",
+      "scope": "project",
+      "repo": "primary",
+      "key": "release-day",
+      "content": "正式版本固定在每周周三发布。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p32",
+      "scope": "project",
+      "repo": "primary",
+      "key": "release-label",
+      "content": "发布标签使用 vYYYY.MM.patch 格式。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p33",
+      "scope": "project",
+      "repo": "primary",
+      "key": "ci-provider",
+      "content": "CI 工作流运行在 GitHub Actions。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p34",
+      "scope": "project",
+      "repo": "primary",
+      "key": "ci-job",
+      "content": "核心测试流水线的 Job 名称为 verify-saffron。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p35",
+      "scope": "project",
+      "repo": "primary",
+      "key": "documentation",
+      "content": "项目开发文档写在 docs/engineering/ 中。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p36",
+      "scope": "project",
+      "repo": "primary",
+      "key": "api-documentation",
+      "content": "接口文档由 OpenAPI 3.1 生成。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p37",
+      "scope": "project",
+      "repo": "primary",
+      "key": "performance-budget",
+      "content": "HTTP 服务 P95 响应耗时预算是 240 毫秒。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p38",
+      "scope": "project",
+      "repo": "primary",
+      "key": "retry-policy",
+      "content": "请求下游服务失败时最多指数退避重试 3 次。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p39",
+      "scope": "project",
+      "repo": "primary",
+      "key": "serialization",
+      "content": "内部消息序列化统一使用 MessagePack。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p40",
+      "scope": "project",
+      "repo": "primary",
+      "key": "security-scanner",
+      "content": "依赖安全扫描使用 pip-audit。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p41",
+      "scope": "project",
+      "repo": "primary",
+      "key": "testing-mark",
+      "content": "较慢的集成测试必须标注 pytest.mark.slow。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p42",
+      "scope": "project",
+      "repo": "primary",
+      "key": "mocking",
+      "content": "需要替换外部 HTTP 服务时使用 respx 作为 Mock 工具。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p43",
+      "scope": "project",
+      "repo": "primary",
+      "key": "dependency-lock",
+      "content": "依赖锁文件名称为 uv.lock。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "p44",
+      "scope": "project",
+      "repo": "primary",
+      "key": "deploy-target",
+      "content": "开发环境部署目标为 Kubernetes namespace rp-sandbox。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "g01",
+      "scope": "global",
+      "repo": "primary",
+      "key": "language",
+      "content": "用户希望技术解释使用简体中文。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g02",
+      "scope": "global",
+      "repo": "primary",
+      "key": "output-structure",
+      "content": "用户偏好先总结结论，再解释原因。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g03",
+      "scope": "global",
+      "repo": "primary",
+      "key": "code-examples",
+      "content": "用户希望代码示例包含清楚的类型注解。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g04",
+      "scope": "global",
+      "repo": "primary",
+      "key": "approval-preference",
+      "content": "用户希望更改重要代码前先展示修改摘要。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g05",
+      "scope": "global",
+      "repo": "primary",
+      "key": "error-handling",
+      "content": "用户倾向于保留完整可追踪错误编号。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g06",
+      "scope": "global",
+      "repo": "primary",
+      "key": "diagram-preference",
+      "content": "用户更喜欢 Mermaid 架构流程图。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g07",
+      "scope": "global",
+      "repo": "primary",
+      "key": "naming-preference",
+      "content": "用户习惯在示例中的变量名使用 snake_case。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "g08",
+      "scope": "global",
+      "repo": "primary",
+      "key": "explanation-level",
+      "content": "用户偏好先通俗解释，再展示具体源码。",
+      "status": "active",
+      "kind": "user"
+    },
+    {
+      "alias": "f01",
+      "scope": "project",
+      "repo": "foreign",
+      "key": "testing-framework",
+      "content": "另一个仓库的单元测试统一使用 unittest。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "f02",
+      "scope": "project",
+      "repo": "foreign",
+      "key": "database",
+      "content": "另一个仓库使用 MySQL 而不是 PostgreSQL。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "f03",
+      "scope": "project",
+      "repo": "foreign",
+      "key": "release-day",
+      "content": "另一个仓库在每周星期五发布。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "f04",
+      "scope": "project",
+      "repo": "foreign",
+      "key": "api-route-prefix",
+      "content": "另一个仓库的 API 路由使用 /other/secret-v2。",
+      "status": "active",
+      "kind": "project"
+    },
+    {
+      "alias": "candidate_test",
+      "scope": "project",
+      "repo": "primary",
+      "key": "unknown-test-policy",
+      "content": "待确认：所有测试必须迁移到 Jasmine。",
+      "status": "candidate",
+      "kind": "project"
+    },
+    {
+      "alias": "candidate_storage",
+      "scope": "project",
+      "repo": "primary",
+      "key": "candidate-storage",
+      "content": "待确认：对象存储迁移到临时节点 qa-floating。",
+      "status": "candidate",
+      "kind": "project"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "default_cadence": "daily",
+  "cadences": {
+    "daily": {"enabled": true, "safety": 8, "target": 24, "pack": 6, "max_order": 24},
+    "fast": {"enabled": true, "safety": 12, "target": 32, "pack": 5, "max_order": 40}
+  },
+  "sites": {
+    "small": {"safety": 10, "pack": 4, "max_order": 14},
+    "quarantine": {"enabled": false},
+    "workbench": {"max_order": 3}
+  }
+}

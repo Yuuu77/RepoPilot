@@ -1,0 +1,8 @@
+<transfers xmlns="urn:stock:transfers:v1">
+  <movement id="carrier-403" direction="inbound">
+    <sku>go-543</sku>
+    <warehouse>south-1</warehouse>
+    <units>8</units>
+    <at>20260612T090000Z</at>
+  </movement>
+</transfers>
